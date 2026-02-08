@@ -1,0 +1,23 @@
+lzc-sdk-version: "0.1"
+name: Memory
+package: xyz.mxue.memory
+version: 0.0.1
+description: Memory 是一款简单的开源笔记应用程序，旨在实现极简主义和效率。其目标是提供一个简单的界面来记录和整理笔记，避免不必要的功能让体验变得复杂。
+homepage: https://github.com/yousboot/Memory
+author: yousboot
+application:
+  subdomain: memory
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://memory.xyz.mxue.memory.lzcapp:5000/
+services:
+  memory:
+    image: registry.lazycat.cloud/mxuexxmy/xxmymxue/memory:54a8a9a273e47906
+    user: root
+    binds:
+      - /lzcapp/var/data/notes.db:/app/notes.db
+      - /lzcapp/var/data/notes:/app/notes      

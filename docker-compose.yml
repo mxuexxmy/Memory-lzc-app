@@ -1,0 +1,8 @@
+services:
+  memory:
+    image: xxmymxue/memory:0.0.1
+    container_name: memory
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./app:/app
